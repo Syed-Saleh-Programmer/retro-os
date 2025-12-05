@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Desktop OS
+
+A modern, macOS-inspired web-based operating system built with Next.js, React, and TypeScript. Features a clean, minimal interface with a dock-style launcher, window management, and multiple built-in applications.
+
+## Features
+
+### Window Management
+- Draggable, resizable windows with macOS-style traffic light controls
+- Minimize, maximize, and close functionality
+- Multi-window support with z-index management
+- Smooth animations powered by Framer Motion
+
+### Built-in Applications
+- **Browser** - Web browser with navigation, history, and quick links
+- **File Manager** - Create, edit, and manage text files with multiple format support
+- **Tasks** - Clean todo list with filtering and local storage persistence
+- **Settings** - Customize desktop wallpaper with presets or custom URLs
+- **Clock** - Real-time clock with date display
+- **Calculator** - Functional calculator with basic operations
+- **Notes** - Simple note-taking app with auto-save
+
+### User Interface
+- Modern, clean design with light theme
+- macOS-inspired dock with magnification effects
+- Custom cursor with smooth tracking
+- Responsive design with viewport scaling
+- Custom wallpaper support
+
+## Tech Stack
+
+- **Next.js 16.0.7** - React framework with App Router
+- **React 19.2.0** - UI library
+- **TypeScript 5** - Type safety
+- **Tailwind CSS 4** - Utility-first styling
+- **Framer Motion** - Smooth animations
+- **Inter Font** - Modern typography
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+retro-horror-os/
+├── app/
+│   ├── components/
+│   │   ├── apps/           # Application components
+│   │   ├── effects/        # Visual effects (cursor, overlays)
+│   │   ├── Desktop.tsx     # Desktop and dock
+│   │   ├── StatusBar.tsx   # Top status bar
+│   │   └── Window.tsx      # Window component
+│   ├── globals.css         # Global styles
+│   ├── layout.tsx          # Root layout
+│   └── page.tsx            # Main page
+├── hooks/
+│   ├── useWindowManager.ts # Window state management
+│   └── useLocalStorage.ts  # Local storage hook
+└── lib/
+    └── constants.ts        # App constants
+```
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+Build for production:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start production server:
 
-## Deploy on Vercel
+```bash
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Lint code:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+```
+
+## Features in Detail
+
+### Window System
+Each window is draggable, can be minimized to the status bar, maximized to fullscreen, or closed. Windows maintain their position and size, with smooth animations for all interactions.
+
+### Dock
+The dock features macOS-style magnification on hover, with smooth physics-based animations. Click any icon to launch the corresponding application.
+
+### Local Storage
+User data (notes, files, todos, settings) persists across sessions using browser local storage.
+
+### Custom Cursor
+A custom cursor replaces the default pointer, providing a unique visual experience while maintaining full functionality.
+
+## Browser Compatibility
+
+Works best in modern browsers with support for:
+- CSS Grid and Flexbox
+- ES6+ JavaScript
+- Local Storage API
+- CSS backdrop-filter
+
+## License
+
+MIT
